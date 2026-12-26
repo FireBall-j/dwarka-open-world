@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="Dwarka Open World — Explore sacred Dwarka, Gujarat in 3D: Dwarkadhish Temple, Gomti Ghat, Sudarshan Setu, Bet Dwarka, bazaar, vehicles, Gujarati NPCs, and Yatra story." />
+  <title>Dwarka Open World</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Title / Start Overlay -->
+  <div id="title-screen" class="overlay active">
+    <div class="title-card">
+      <div class="title-badge">GUJARAT, INDIA · 3D OPEN WORLD</div>
+      <h1 class="title-logo">DWARKA</h1>
+      <p class="title-sub">Jay Dwarkadhish — Explore Jagat Mandir, Gomti Ghat, Main Bazaar, Sudarshan Setu &amp; Bet Dwarka</p>
+
+      <div class="char-select">
+        <div class="cs-row">
+          <label class="cs-label">Name</label>
+          <input id="cs-name" type="text" maxlength="16" value="Rahul" class="cs-input" />
+        </div>
+        <div class="cs-row">
+          <label class="cs-label">Character</label>
+          <div class="cs-seg">
+            <button type="button" class="cs-btn active" data-gender="male">Boy</button>
+            <button type="button" class="cs-btn" data-gender="female">Girl</button>
+          </div>
+        </div>
+        <div class="cs-row">
+          <label class="cs-label">Outfit</label>
+          <div class="cs-seg" id="cs-outfit">
+            <button type="button" class="cs-btn active" data-outfit="kurta">Kurta</button>
+            <button type="button" class="cs-btn" data-outfit="shirt">Shirt</button>
+            <button type="button" class="cs-btn" data-outfit="saree" style="display:none">Saree</button>
+          </div>
+        </div>
+        <div class="cs-row">
+          <label class="cs-label">Color</label>
+          <div class="cs-swatches" id="cs-colors">
+            <button type="button" class="swatch active" data-color="#d89b42" style="background:#d89b42" title="Saffron Gold"></button>
+            <button type="button" class="swatch" data-color="#e9e2d2" style="background:#e9e2d2" title="Ivory"></button>
+            <button type="button" class="swatch" data-color="#4b6b8a" style="background:#4b6b8a" title="Indigo"></button>
+            <button type="button" class="swatch" data-color="#8c443b" style="background:#8c443b" title="Terracotta"></button>
+            <button type="button" class="swatch" data-color="#4a6f59" style="background:#4a6f59" title="Sage"></button>
+            <button type="button" class="swatch" data-color="#7c5674" style="background:#7c5674" title="Plum"></button>
+          </div>
+        </div>
+        <div class="cs-row">
+          <label class="cs-label">Save Slot</label>
+          <div class="cs-seg" id="cs-slots">
+            <button type="button" class="cs-btn active" data-slot="0">Slot 1</button>
+            <button type="button" class="cs-btn" data-slot="1">Slot 2</button>
+            <button type="button" class="cs-btn" data-slot="2">Slot 3</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="title-actions">
+        <button id="btn-start" type="button" class="btn-primary">Enter Dwarka</button>
+        <button id="btn-continue" type="button" class="btn-secondary" style="display:none">Continue Yatra</button>
+      </div>
+      <div class="title-hint">WASD / Arrows · Shift Sprint · Space Jump · E Interact · V Camera · P Phone · Y/N HAAN/NA</div>
+    </div>
+  </div>
+
+  <!-- Minimal Loading Indicator -->
+  <div id="loading-overlay" class="overlay">
+    <div class="loading-box">
+      <div class="loading-spinner"></div>
+      <div id="loading-text">Loading Dwarka textures &amp; sacred town...</div>
+    </div>
+  </div>
+
+  <!-- In-Game HUD -->
+  <div id="hud" style="display:none">
+    <!-- Top Left: Minimap + stats -->
+    <div id="hud-tl">
+      <div class="minimap-wrap">
+        <canvas id="minimap" width="128" height="128"></canvas>
+        <div id="minimap-dir">N</div>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-pill"><span class="stat-lbl">₹</span><span id="hud-coins">150</span></div>
+        <div class="stat-pill"><span class="stat-lbl">Punya</span><span id="hud-punya">0</span></div>
+        <div class="stat-pill"><span class="stat-lbl">Shankh</span><span id="hud-shankhs">0/24</span></div>
+        <div id="mod-badge" class="mod-badge" style="display:none">MOD ON</div>
+      </div>
+    </div>
+
+    <!-- Top Center: Compass + Time + POI Name -->
+    <div id="hud-tc">
+      <div id="compass-strip">
+        <div id="compass-markers"></div>
+        <div id="compass-needle"></div>
+      </div>
+      <div id="hud-meta">
+        <span id="hud-time">07:30</span>
+        <span class="dot">·</span>
+        <span id="hud-poi">Dwarkadhish Temple</span>
+        <span id="hud-gps-dist" style="display:none"></span>
+      </div>
+    </div>
+
+    <!-- Top Right: Quest + utility buttons -->
+    <div id="hud-tr">
+      <div id="quest-box">
+        <div class="q-title" id="quest-title">Ch 1: Arrival</div>
+        <div class="q-desc" id="quest-desc">Visit Dwarkadhish Temple</div>
+      </div>
+      <div class="hud-util-row">
+        <button id="btn-cam" class="hud-chip" title="Camera (V)">CAM</button>
+        <button id="btn-phone" class="hud-chip" title="Phone (P)">PHONE</button>
+        <button id="btn-photo" class="hud-chip" title="Photo Mode">PHOTO</button>
+        <button id="btn-fs" class="hud-chip" title="Fullscreen">FS</button>
+      </div>
+    </div>
+
+    <!-- Floating Interaction Prompt -->
+    <div id="interact-prompt" style="display:none"></div>
+
+    <!-- Toast Banner -->
+    <div id="toast" style="display:none"></div>
+
+    <!-- Speedometer (in vehicle) -->
+    <div id="speedo" style="display:none">
+      <div id="speedo-val">0</div>
+      <div class="speedo-unit">KM/H</div>
+      <div id="speedo-veh">Auto Rickshaw</div>
+      <div class="fuel-bar"><div id="fuel-fill"></div></div>
+    </div>
+
+    <!-- Speech / Subtitle + Replies / HAAN-NA -->
+    <div id="dialogue-box" style="display:none">
+      <div id="dlg-speaker">Priest Rameshji</div>
+      <div id="dlg-text">Jay Dwarkadhish! Darshan mate aavya cho?</div>
+      <div id="dlg-actions"></div>
+    </div>
+
+    <!-- Touch Joystick (bottom-left) -->
+    <div id="touch-left">
+      <div id="joystick-base">
+        <div id="joystick-stick"></div>
+      </div>
+    </div>
+
+    <!-- Action Buttons (bottom-right) -->
+    <div id="touch-right">
+      <div class="action-grid">
+        <button id="btn-emote" class="act-btn act-sm">Emote</button>
+        <button id="btn-jump" class="act-btn act-sm">Jump</button>
+        <button id="btn-horn" class="act-btn act-sm" style="display:none">Horn</button>
+        <button id="btn-boost" class="act-btn act-sm" style="display:none">Boost</button>
+        <button id="btn-sprint" class="act-btn act-sm">Run</button>
+        <button id="btn-interact" class="act-btn act-main">E</button>
+      </div>
+    </div>
+
+    <!-- Emote Wheel Popup -->
+    <div id="emote-popup" style="display:none">
+      <button data-emote="namaste">Namaste</button>
+      <button data-emote="wave">Wave</button>
+      <button data-emote="garba">Garba</button>
+      <button data-emote="sit">Sit</button>
+    </div>
+
+    <!-- Center Crosshair (first-person / camera subtle dot) -->
+    <div id="fps-dot" style="display:none"></div>
+  </div>
+
+  <!-- Smartphone UI (P) -->
+  <div id="phone-modal" class="overlay">
+    <div class="phone-frame">
+      <div class="phone-notch">
+        <span id="phone-time">07:30</span>
+        <span class="phone-title">DWARKA OS</span>
+        <button id="phone-close" class="phone-close-btn">✕</button>
+      </div>
+      <div id="phone-body"></div>
+    </div>
+  </div>
+
+  <!-- Shop Modal -->
+  <div id="shop-modal" class="overlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="shop-title">Prasad Shop</h2>
+        <button id="shop-close" class="phone-close-btn">✕</button>
+      </div>
+      <div id="shop-items"></div>
+    </div>
+  </div>
+
+  <!-- Mini-game Modal -->
+  <div id="minigame-modal" class="overlay">
+    <div class="modal-card mg-card">
+      <div class="modal-head">
+        <h2 id="mg-title">Mini-Game</h2>
+        <button id="mg-close" class="phone-close-btn">✕</button>
+      </div>
+      <div id="mg-content"></div>
+    </div>
+  </div>
+
+  <!-- Photo Mode Overlay -->
+  <div id="photo-overlay" style="display:none">
+    <div id="photo-frame" class="pf-none">
+      <div id="photo-caption"></div>
+    </div>
+    <div class="photo-bar">
+      <select id="photo-filter" class="photo-sel">
+        <option value="none">Natural</option>
+        <option value="sepia(0.55) contrast(1.08)">Heritage Gold</option>
+        <option value="contrast(1.18) saturate(1.25)">Sunset Vivid</option>
+        <option value="grayscale(0.95) contrast(1.15)">Classic B&amp;W</option>
+        <option value="brightness(1.05) hue-rotate(-10deg) saturate(1.15)">Warm Film</option>
+      </select>
+      <select id="photo-border" class="photo-sel">
+        <option value="pf-none">No Frame</option>
+        <option value="pf-postcard">Dwarka Postcard</option>
+        <option value="pf-royal">Royal Arch</option>
+      </select>
+      <button id="photo-snap" class="btn-primary btn-sm">Shutter</button>
+      <button id="photo-exit" class="btn-secondary btn-sm">Exit</button>
+    </div>
+  </div>
+
+  <!-- Credits / First-run note hidden in phone -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

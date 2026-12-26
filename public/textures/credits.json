@@ -1,0 +1,183 @@
+[
+  {
+    "local": "asphalt",
+    "id": "asphalt_02",
+    "name": "Asphalt 02",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/asphalt_02",
+    "files": [
+      "asphalt_diff.jpg",
+      "asphalt_nor.jpg",
+      "asphalt_rough.jpg"
+    ]
+  },
+  {
+    "local": "sandstone",
+    "id": "sandstone_blocks_04",
+    "name": "Sandstone Blocks 04",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/sandstone_blocks_04",
+    "files": [
+      "sandstone_diff.jpg",
+      "sandstone_nor.jpg",
+      "sandstone_rough.jpg"
+    ]
+  },
+  {
+    "local": "plaster_cream",
+    "id": "painted_plaster_wall",
+    "name": "Painted Plaster Wall",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/painted_plaster_wall",
+    "files": [
+      "plaster_cream_diff.jpg",
+      "plaster_cream_nor.jpg",
+      "plaster_cream_rough.jpg"
+    ]
+  },
+  {
+    "local": "plaster_damaged",
+    "id": "damaged_plaster",
+    "name": "Damaged Plaster",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/damaged_plaster",
+    "files": [
+      "plaster_damaged_diff.jpg",
+      "plaster_damaged_nor.jpg",
+      "plaster_damaged_rough.jpg"
+    ]
+  },
+  {
+    "local": "marble",
+    "id": "marble_01",
+    "name": "Marble 01",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/marble_01",
+    "files": [
+      "marble_diff.jpg",
+      "marble_nor.jpg",
+      "marble_rough.jpg"
+    ]
+  },
+  {
+    "local": "sand",
+    "id": "coast_sand_02",
+    "name": "Coast Sand 02",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/coast_sand_02",
+    "files": [
+      "sand_diff.jpg",
+      "sand_nor.jpg",
+      "sand_rough.jpg"
+    ]
+  },
+  {
+    "local": "paving",
+    "id": "precast_stone_paving",
+    "name": "Precast Stone Paving",
+    "authors": [
+      "Dimitrios Savva"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/precast_stone_paving",
+    "files": [
+      "paving_diff.jpg",
+      "paving_nor.jpg",
+      "paving_rough.jpg"
+    ]
+  },
+  {
+    "local": "wood",
+    "id": "dark_wooden_planks",
+    "name": "Dark Wooden Planks",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/dark_wooden_planks",
+    "files": [
+      "wood_diff.jpg",
+      "wood_nor.jpg",
+      "wood_rough.jpg"
+    ]
+  },
+  {
+    "local": "rock",
+    "id": "coast_sand_rocks_02",
+    "name": "Coast Sand Rocks 02",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/coast_sand_rocks_02",
+    "files": [
+      "rock_diff.jpg",
+      "rock_nor.jpg",
+      "rock_rough.jpg"
+    ]
+  },
+  {
+    "local": "concrete",
+    "id": "brushed_concrete",
+    "name": "Brushed Concrete ",
+    "authors": [
+      "Dario Barresi",
+      "Dimitrios Savva"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/brushed_concrete",
+    "files": [
+      "concrete_diff.jpg",
+      "concrete_nor.jpg",
+      "concrete_rough.jpg"
+    ]
+  },
+  {
+    "local": "earth",
+    "id": "brown_mud_dry",
+    "name": "Brown Mud Dry",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/brown_mud_dry",
+    "files": [
+      "earth_diff.jpg",
+      "earth_nor.jpg",
+      "earth_rough.jpg"
+    ]
+  },
+  {
+    "local": "grass",
+    "id": "dry_ground_01",
+    "name": "Dry Ground 01",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/dry_ground_01",
+    "files": [
+      "grass_diff.jpg",
+      "grass_nor.jpg",
+      "grass_rough.jpg"
+    ]
+  }
+]

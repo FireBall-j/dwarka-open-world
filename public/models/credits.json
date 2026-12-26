@@ -1,0 +1,42 @@
+[
+  {
+    "id": "brass_diya_lantern",
+    "name": "Brass Diya Lantern",
+    "authors": [
+      "Bhargav Kubal"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/brass_diya_lantern",
+    "gltf": "./models/brass_diya_lantern/brass_diya_lantern_1k.gltf"
+  },
+  {
+    "id": "brass_pot_01",
+    "name": "Brass Pot 01",
+    "authors": [
+      "Rico Cilliers"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/brass_pot_01",
+    "gltf": "./models/brass_pot_01/brass_pot_01_1k.gltf"
+  },
+  {
+    "id": "painted_wooden_bench",
+    "name": "Painted Wooden Bench",
+    "authors": [
+      "Kirill Sannikov"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/painted_wooden_bench",
+    "gltf": "./models/painted_wooden_bench/painted_wooden_bench_1k.gltf"
+  },
+  {
+    "id": "carved_wooden_elephant",
+    "name": "Carved Wooden Elephant",
+    "authors": [
+      "Greg Zaal"
+    ],
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "url": "https://polyhaven.com/a/carved_wooden_elephant",
+    "gltf": "./models/carved_wooden_elephant/carved_wooden_elephant_1k.gltf"
+  }
+]
